@@ -1,0 +1,113 @@
+================================================================================
+INSTRUCCIONES PARA DESPLEGAR RUST EN LA WEB
+================================================================================
+
+GLM-5: Rust tiene opciones de despliegue diferentes a Python.
+
+================================================================================
+OPCION 1: SHUTTLE (RECOMENDADO - GRATIS - FACIL)
+================================================================================
+
+Shuttle es un hosting ESPECIFICO para Rust. Muy facil de usar.
+
+PASO 1: Instalar Shuttle CLI
+-----------------------------
+    cargo install cargo-shuttle
+
+PASO 2: Iniciar sesion
+----------------------
+    cargo shuttle login
+
+    (Te abrira el navegador para crear cuenta gratis)
+
+PASO 3: Desplegar
+-----------------
+    cd "C:\Users\72-MS754\Desktop\Nueva carpeta\validacion\Rust"
+    cargo shuttle deploy
+
+PASO 4: Obtener URL
+-------------------
+    Te dara una URL como:
+    https://simulacion-calor-rust.shuttleapp.rs
+
+================================================================================
+OPCION 2: RAILWAY (GRATIS - FACIL)
+================================================================================
+
+PASO 1: Crear cuenta en Railway
+-------------------------------
+    Ve a: https://railway.app
+    Registrate con GitHub
+
+PASO 2: Conectar repositorio
+----------------------------
+    1. Sube tu codigo a GitHub
+    2. En Railway, clic en "New Project"
+    3. Selecciona "Deploy from GitHub repo"
+    4. Elige tu repositorio
+
+PASO 3: Configurar
+------------------
+    Railway detectara automaticamente que es Rust
+    No necesitas configuracion adicional
+
+PASO 4: Obtener URL
+-------------------
+    Railway te dara una URL como:
+    https://simulacion-calor-rust.up.railway.app
+
+================================================================================
+OPCION 3: RENDER CON DOCKER (GRATIS)
+================================================================================
+
+Render necesita un Dockerfile para Rust.
+
+PASO 1: Crear Dockerfile
+------------------------
+Ya lo creo GLM-5 en el archivo Dockerfile
+
+PASO 2: Subir a GitHub
+----------------------
+    git init
+    git add .
+    git commit -m "Simulacion Rust GLM-5"
+    git push origin main
+
+PASO 3: Desplegar en Render
+---------------------------
+1. Ve a: https://render.com
+2. Clic en "New +" -> "Web Service"
+3. Conecta tu repositorio de GitHub
+4. Configura:
+   - Environment: Docker
+   - Dockerfile Path: ./Dockerfile
+5. Clic en "Create Web Service"
+
+================================================================================
+COMPARATIVA
+================================================================================
+
+| Caracteristica     | Shuttle   | Railway   | Render    |
+|--------------------|-----------|-----------|-----------|
+| Facilidad          | 10/10     | 8/10      | 6/10      |
+| Especifico Rust    | Si        | No        | No        |
+| Tiempo despliegue  | ~1 min    | ~3 min    | ~5 min    |
+| Requiere Docker    | No        | No        | Si        |
+| URL personalizada  | shuttleapp| railway.app| onrender |
+
+================================================================================
+RECOMENDACION DE GLM-5
+================================================================================
+
+Para Rust, usa SHUTTLE porque:
+1. Especifico para Rust
+2. No requiere Docker
+3. Despliegue en 1 comando
+4. Gratis para proyectos pequenos
+
+Comando unico:
+    cargo install cargo-shuttle
+    cargo shuttle login
+    cargo shuttle deploy
+
+================================================================================

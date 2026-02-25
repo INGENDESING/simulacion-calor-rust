@@ -1,0 +1,10 @@
+# Ignorar carpeta de compilacion
+target/
+
+# Ignorar archivos del IDE
+.vscode/
+.idea/
+
+# Ignorar archivos del sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+[package]
+name = "simulacion-calor-rust"
+version = "1.0.0"
+edition = "2021"
+authors = ["GLM-5 Auditor Experto"]
+description = "Motor de calculos cientificos en Rust para simulacion de transferencia de calor"
+
+[dependencies]
+# Framework web - Actix-web (rapido y estable)
+actix-web = "4"
+actix-cors = "0.6"
+
+# Serializacion JSON
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Calculos numericos (similar a NumPy)
+ndarray = "0.15"
+
+# Utilidades
+env_logger = "0.10"
+log = "0.4"
+
+[profile.release]
+# Optimizaciones para maximo rendimiento
+opt-level = 3
+lto = true
+codegen-units = 1
